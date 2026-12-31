@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="sl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Im9LhRolsPa+4W3eDtFkjj+bByxQoH40oAEn5rz/f3A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aexf7Ev3WaQshab58Dw4+Ey7ieDM2c1BVQb1d745cwA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Moj vrt</title>
 <meta name="description" content="Načrt vrta, opravila, nakupovalni seznam in kolobar.">
 <meta name="theme-color" content="#2c7a3a">
@@ -271,7 +271,7 @@ function view(){const l=lay();let[a,b,c,d]=bounds(l);
 const N=p=>[(p[0]-V.ox)/V.k,(p[1]-V.oy)/V.k],inv=p=>[p[0]*V.k+V.ox,p[1]*V.k+V.oy];
 // napisi: privzete grede imajo ročno izbrana mesta [x, y, zasuk], druge samodejna
 const LAB={},NAR=[],CW=23*.56;
-function label(b,pl,bad,p){p=p.map(q=>[q[0]/LS,q[1]/LS]);if(Zs<.45)pl=[];
+function label(b,pl,bad,p){p=p.map(q=>[q[0]/LS,q[1]/LS]);
  const[x0,y0,x1,y1]=bb(p),df=isDef(b),names=df&&b.id==='19'?[]:pl.map(q=>P(q).n),full=[b.no,names.map((n,i)=>i?n.toLocaleLowerCase('sl'):n).join(', ')].join(' ').trim(),w0=x1-x0,h0=y1-y0;
  let mode='f',x=(x0+x1)/2,y=y1+5,r=0;
  if(df&&LAB[b.id]){[x,y]=N(LAB[b.id]);r=LAB[b.id][2];mode='c'}
@@ -283,7 +283,7 @@ function label(b,pl,bad,p){p=p.map(q=>[q[0]/LS,q[1]/LS]);if(Zs<.45)pl=[];
  else{const mx=df&&LAB[b.id]?({1:9,16:12,17:13,20:14}[b.id]||34):Math.max(4,Math.floor((r?h0:w0)/cw));ls=[full.length>mx+1?full.slice(0,mx)+'…':full]}
  const w=Math.max(...ls.map(l=>l.length))*cw+16,h=ls.length*(fs+2)+7;if(nar)y=y1+(df&&b.id==='2'?-2:8)-h/2;
  return{w:w*LS,h:h*LS,x:x*LS,y:y*LS,r,mode,s:`<g class="lb" data-b="${esc(b.id)}" transform="translate(${(x*LS).toFixed(1)} ${(y*LS).toFixed(1)}) scale(${LS.toFixed(3)})${r?` rotate(${r})`:''}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="8" ${bad?'stroke="#c9341f" stroke-width="4"':''}/>${ls.map((l,i)=>`<text style="font-size:${fs}px" text-anchor="middle" y="${(-h/2+fs+1+i*(fs+2)).toFixed(1)}">${esc(l)}</text>`).join('')}${bad?`<circle cx="${w/2}" cy="${-h/2}" r="13" fill="#c9341f"/><text x="${w/2}" y="${-h/2+7}" text-anchor="middle" style="fill:#fff;font-size:20px">!</text>`:''}</g>`}}
-const tag=(t,x,y)=>Zs<.45?'':`<g class="lb np" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${LS.toFixed(3)})"><rect x="${-t.length*5.6-8}" y="-15" width="${t.length*11.2+16}" height="30" rx="8"/><text text-anchor="middle" y="7" style="font-size:20px">${t}</text></g>`;
+const tag=(t,x,y)=>`<g class="lb np" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${LS.toFixed(3)})"><rect x="${-t.length*5.6-8}" y="-15" width="${t.length*11.2+16}" height="30" rx="8"/><text text-anchor="middle" y="7" style="font-size:20px">${t}</text></g>`;
 function drawItem(it,win){const p=it.pts.map(N),[x0,y0,x1,y1]=bb(p),[mx,my]=mid(p),w=x1-x0,h=y1-y0,s=Math.min(w,h);let o='',t='';
  if(it.t==='kompost'){o=`<path d="${pth(p,14)}" fill="#6e4726"/><path d="${pth(p)}" fill="#a87443"/>`+el(mx,my-2,s*.29,s*.19,'#4d3522')+el(mx-s*.06,my-s*.08,s*.15,s*.08,'#6b4a2e')+el(mx+s*.09,my-s*.04,9,5,'#7fae4e',20)+el(mx-s*.1,my+s*.04,8,4,'#e08a3a',-20)+el(mx+s*.04,my+s*.06,7,4,'#b9cf5f');t=tag('Kompost',mx,Math.min(my+s*.25,y1))}
  else if(it.t==='pot'){o=`<path d="${pth(p)}" fill="${win?'#d9d2c2':'#dcc7a0'}"/>`;const r=rng(Math.round(mx*7+my)+11);for(let i=0;i<Math.min(60,area(p)/900);i++){const x=x0+r()*w,y=y0+r()*h;if(inP(x,y,p))o+=el(x.toFixed(),y.toFixed(),3,2,'#0000001f')}}
@@ -538,8 +538,8 @@ document.addEventListener('change',e=>{const t=e.target;if(!G||open?.t!=='sg')re
 let Zs=0,Zauto=true,LS=1,live=null,wt=0,ani=0,KK=0,moved=false,inert=0;
 const TP=()=>parseFloat(getComputedStyle($('mapw')).paddingTop)||64,BB=110,mw=$('mapw'),ps=new Map,CWd=()=>mw.clientWidth||390,CHt=()=>mw.clientHeight||600,calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fitAll=()=>Math.min(CWd()/680,(CHt()-TP()-BB)/V.h),home=()=>{const a=fitAll();return a>=.45?a:Math.min(CWd()/680,.82)},zmin=()=>Math.min(fitAll(),home()),zmax=()=>Math.max(3,home()*4),lim2=s=>Math.max(zmin(),Math.min(zmax(),s));
-// pred vsakim risanjem: merilo, velikost risbe in velikost napisov (na zaslonu vedno 11 do 16 pik)
-function zprep(bg){if(KK&&KK!==V.k&&!Zauto)Zs*=V.k/KK;KK=V.k;if(Zauto||!Zs)Zs=home();Zs=lim2(Zs);const m=$('map');m.style.width=680*Zs+'px';m.style.height=V.h*Zs+'px';LS=(Zs<.45?11.5:Math.min(16,12.5+(Zs-.55)*3))/(23*Zs);mw.style.background=bg}
+// pred vsakim risanjem: merilo, velikost risbe in velikost napisov (stalna glede na grede)
+function zprep(bg){if(KK&&KK!==V.k&&!Zauto)Zs*=V.k/KK;KK=V.k;if(Zauto||!Zs)Zs=home();Zs=lim2(Zs);const m=$('map');m.style.width=680*Zs+'px';m.style.height=V.h*Zs+'px';{const b=bounds(lay()),w=Math.min(CWd()/680,.82);LS=12.5/(23*w)*Math.max(b[2]-b[0],1)/606/V.k}mw.style.background=bg}
 const org=()=>{const r=$('map').getBoundingClientRect(),c=mw.getBoundingClientRect();return[r.left-c.left,r.top-c.top]};
 const begin=()=>live||(stopI(),live={o:org(),z:Zs,x:0,y:0,s:Zs});
 function setT(x,y,s){live.x=x;live.y=y;live.s=s;const m=$('map');m.style.transformOrigin='0 0';m.style.transform=`translate(${x-live.o[0]}px,${y-live.o[1]}px) scale(${s/live.z})`}
